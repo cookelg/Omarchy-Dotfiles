@@ -24,11 +24,13 @@ fi
 
 # Check if the clone was successful
 if [ $? -eq 0 ]; then
+  rm -rf ~/.config/starship.toml
 
   cd "$REPO_NAME"
   stow --dotfiles tmux
   stow --dotfiles nvim
   stow --dotfiles hyprland
+  stow --dotfiles starship
 else
   echo "Failed to clone the repository."
   exit 1
