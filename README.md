@@ -11,3 +11,5 @@ STOW PACKAGES IN THIS DIRECTORY:
     - date initialized: 2026-01-10
 - nvim
     - date initialized: 2026-01-10
+- starship
+    - date initialized: 2026-01-10
