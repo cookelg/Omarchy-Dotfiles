@@ -7,3 +7,7 @@ NOTE: these all utilize the `--dotfiles` argument.
 STOW PACKAGES IN THIS DIRECTORY:
 - hyprland
     - date initialized: 2026-01-10
+- tmux
+    - date initialized: 2026-01-10
+- nvim
+    - date initialized: 2026-01-10
