@@ -33,6 +33,11 @@ function M:setup()
         -- for a list of options
         settings = {
             java = {
+                project = {
+                    referencedLibraries = {
+                        '/home/lgcooke/Libraries/Java/javafx-sdk-25.0.2/lib/*.jar'
+                    }
+                }
             }
         },
 
