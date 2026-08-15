@@ -2,9 +2,9 @@
 
 set -e
 
-HYPRLAND_CONFIG="$HOME/.config/hypr/hyprland.conf"
-OVERRIDES_CONFIG="$HOME/.config/hypr/omarchy-overrides/keybinds_looks.conf"
-SOURCE_LINE="source = $OVERRIDES_CONFIG"
+HYPRLAND_CONFIG="$HOME/.config/hypr/hyprland.lua"
+OVERRIDES_CONFIG="$HOME/.config/hypr/customoverrides.lua"
+SOURCE_LINE="require("hypr.customoverrides")"
 
 # Check if hyprland config exists
 if [ ! -f "$HYPRLAND_CONFIG" ]; then
