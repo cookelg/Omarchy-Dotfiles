@@ -4,7 +4,11 @@ set -e
 
 HYPRLAND_CONFIG="$HOME/.config/hypr/hyprland.lua"
 OVERRIDES_CONFIG="$HOME/.config/hypr/customoverrides.lua"
+<<<<<<< HEAD
 SOURCE_LINE="require(\"hypr.customoverrides\")"
+=======
+SOURCE_LINE="require("hypr.customoverrides")"
+>>>>>>> 127152f (updated hypr confs for Omarchy 4.0)
 
 # Check if hyprland config exists
 if [ ! -f "$HYPRLAND_CONFIG" ]; then
