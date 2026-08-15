@@ -4,7 +4,7 @@ set -e
 
 HYPRLAND_CONFIG="$HOME/.config/hypr/hyprland.lua"
 OVERRIDES_CONFIG="$HOME/.config/hypr/customoverrides.lua"
-SOURCE_LINE="require("hypr.customoverrides")"
+SOURCE_LINE="require(\"hypr.customoverrides\")"
 
 # Check if hyprland config exists
 if [ ! -f "$HYPRLAND_CONFIG" ]; then
