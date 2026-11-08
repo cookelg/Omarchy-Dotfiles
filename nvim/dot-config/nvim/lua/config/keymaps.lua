@@ -2,6 +2,10 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 vim.keymap.del('n', '<leader>l')
+vim.keymap.set('n', '<A-j>', '<nop>')
+vim.keymap.set('n', '<A-k>', '<nop>')
+vim.keymap.set('n', '<A-l>', '<nop>')
+vim.keymap.set('n', '<A-h>', '<nop>')
 
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")

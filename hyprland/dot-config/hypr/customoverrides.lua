@@ -73,14 +73,18 @@ hl.unbind("SUPER + SHIFT + SLASH")
 -- bindd = SUPER SHIFT, SLASH, Show key bindings, exec, omarchy-menu-keybindings
 o.bind("SUPER + SHIFT + SLASH", "Keybindings", "omarchy-menu-keybindings")
 
+-- Alt-tab switches window
+hl.unbind("SUPER + TAB")
+o.bind("SUPER + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
+
 --swaps alt and windows key and swaps capslock with esc
 -- input {
 --         kb_options = altwin:swap_alt_win, caps:swapescape
 -- }
 hl.config({
-    input = {
-        kb_options = "altwin:swap_alt_win, caps:swapescape"
-    }
+	input = {
+		kb_options = "altwin:swap_alt_win, caps:swapescape",
+	},
 })
 
 -- decoration {
@@ -96,11 +100,26 @@ hl.config({
 --         border_color = rgb(488385)
 --     }
 hl.window_rule({
-    name = "ghostty-settings",
-    match = {
-        class = "foot"
-    },
-    border_size = 1,
-    -- border_color = "rgb(488385)"
-    border_color = "rgb(488385)"
+	name = "ghostty-settings",
+	match = {
+		class = "foot",
+	},
+	border_size = 1,
+	-- border_color = "rgb(488385)"
+	border_color = "rgb(488385)",
 })
+
+o.window("^Main$", {
+	float = true,
+	center = true,
+})
+
+-- Java/XWayland repositions its own windows a few ms after they open, which
+-- undoes the rule's center above. Re-center once Java has finished moving it.
+hl.on("window.open", function(window)
+	if not (window and window.class == "Main") then return end
+	local target = "address:" .. window.address
+	hl.timer(function()
+		hl.dispatch(hl.dsp.window.center({ window = target }))
+	end, { timeout = 100, type = "oneshot" })
+end)
